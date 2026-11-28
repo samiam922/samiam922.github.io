@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Samuel Wong’s research projects in optimal transport, batched bandits, randomized numerical linear algebra, and neural network theory.">
+  <title>Research | Samuel Wong</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell masthead">
+      <a class="wordmark" href="./">Samuel Wong</a>
+      <nav aria-label="Main navigation">
+        <a href="./#about">About</a>
+        <a href="research.html" aria-current="page">Research</a>
+        <a href="publications.html">Publications</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <span class="theme-moon" aria-hidden="true">☾</span>
+        <span class="theme-sun" aria-hidden="true">☀︎</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell layout">
+    <aside class="project-index">
+      <nav class="project-nav" aria-labelledby="project-nav-title">
+        <h2 id="project-nav-title">Projects</h2>
+        <ul>
+          <li><a href="#gromov-wasserstein">Gromov–Wasserstein estimation</a></li>
+          <li>
+            <a href="#batched-contextual-bandits">Batched contextual bandits</a>
+            <ul>
+              <li><a href="#sparsity-agnostic">Sparsity-agnostic learning</a></li>
+              <li><a href="#smoothness-agnostic">Smoothness-agnostic learning</a></li>
+            </ul>
+          </li>
+          <li><a href="#randomized-linear-algebra">Randomized numerical linear algebra</a></li>
+          <li><a href="#neural-networks">Two-layer neural networks</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main id="main" tabindex="-1">
+      <h1>Research</h1>
+      <p>Across my projects, I study how the information available to an algorithm shapes what it can learn or approximate. I mainly use tools from high-dimensional probability, geometry, and optimization to quantify how unknown problem structure affects statistical and computational guarantees.</p>
+
+      <section id="gromov-wasserstein" class="content-section" aria-labelledby="gw-title">
+        <h2 id="gw-title">Estimating Gromov–Wasserstein distances</h2>
+        <p>How accurately can we compare the geometry of two distributions from samples? With guidance from <a href="https://sites.google.com/view/promit-ghosal/home">Prof. Promit Ghosal</a>, we study the (2,1)-GW distance for compactly supported measures in Euclidean space. We use Crofton’s formula and optimal transport duality to obtain an optimal plug-in rate governed by the smaller ambient dimension (known as lower complexity adaptation). In follow-up work, we extend the optimal plug-in rates to general (<i>p</i>, <i>q</i>)-GW distances for compactly supported Riemannian measures.</p>
+        <ul class="project-links" aria-label="Gromov–Wasserstein papers">
+          <li><a href="https://arxiv.org/abs/2607.27514">Sample Complexity for the 2-Gromov–Wasserstein Distance</a></li>
+          <li><a href="https://arxiv.org/abs/2611.26499">The Rate of Convergence of Empirical (<i>p</i>, <i>q</i>)-Gromov–Wasserstein Distances</a></li>
+        </ul>
+      </section>
+
+      <section id="batched-contextual-bandits" class="content-section" aria-labelledby="bandits-title">
+        <h2 id="bandits-title">Batched contextual bandits</h2>
+
+        <section id="sparsity-agnostic" class="project-subsection" aria-labelledby="sparsity-title">
+          <h3 id="sparsity-title">Sparsity-agnostic learning</h3>
+          <p>In a sparse linear contextual bandit, the sparsity is critical for determining when a learner should update its policy. In joint work with <a href="https://congma1028.github.io/">Prof. Cong Ma</a>, we study how much additional regret a learner incurs when it knows only an upper bound on the sparsity. We design a batch schedule that attains the optimal regret up to logarithmic factors given a fixed number of batches. The benchmark is an oracle with the same batch budget that knows the true sparsity. Compared to this benchmark, the optimal regret exhibits distinct polynomial regimes, and log log <i>T</i> batches suffice to reach the oracle rate up to logarithmic factors. <strong>Preprint coming very soon and available upon request.</strong></p>
+        </section>
+
+        <section id="smoothness-agnostic" class="project-subsection" aria-labelledby="smoothness-title">
+          <h3 id="smoothness-title">Smoothness-agnostic learning</h3>
+          <p>In nonparametric contextual bandits, <a href="https://arxiv.org/abs/2511.03708">Jiang and Ma</a> characterize the optimal regret inflation under batched feedback when the margin exponent is unknown. <a href="https://arxiv.org/abs/1910.09714">Gur, Momeni, and Wager</a> study adaptation to unknown smoothness of reward functions with fully sequential feedback and under additional assumptions. In ongoing work, we build on these two lines of work by asking how much additional regret is unavoidable without additional assumptions when both smoothness and margin exponents are unknown and feedback arrives in batches.</p>
+        </section>
+      </section>
+
+      <section id="randomized-linear-algebra" class="content-section" aria-labelledby="nla-title">
+        <h2 id="nla-title">Row-wise accuracy in randomized low-rank approximation</h2>
+        <p>Randomized range finders use sketches to approximate a matrix’s leading singular subspace. In joint work with <a href="https://robin-armstrong.github.io/">Robin Armstrong</a> and <a href="https://www.cs.cornell.edu/~damle/">Prof. Anil Damle</a>, we study how well they preserve individual rows of the leading subspace projector, which matters for applications such as spectral clustering. By following a path of subspaces on the Grassmannian, we derive a row-wise error bound that accounts for leverage scores, the residual of the optimal rank-<i>r</i> approximation given by the truncated SVD, and how well the sketch captures the target subspace. The bound remains finite as the singular value gap shrinks when the sketch is well conditioned. <strong>Preprint coming very soon and available upon request.</strong></p>
+      </section>
+
+      <section id="neural-networks" class="content-section" aria-labelledby="nn-title">
+        <h2 id="nn-title">Statistical and computational limits of learning two-layer networks</h2>
+        <p>The work of <a href="https://arxiv.org/abs/2404.18735">Kunisky, Moore, and Wein</a> on low-degree recovery in tensor PCA motivates a related question for two-layer networks. In ongoing joint work with <a href="https://frkoehle.github.io/">Prof. Frederic Koehler</a>, we show a reduction to tensor PCA for a two-layer network with randomly drawn hidden weights and ask whether low-degree predictors can attain the statistically optimal sample complexity. We are particularly interested in whether the gap depends on the activation function.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="shell">Samuel Lok-Hei Wong</div>
+  </footer>
+</body>
+</html>
